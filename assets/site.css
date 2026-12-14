@@ -37,13 +37,16 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 
 /* ---------- Brand ---------- */
 .wordmark {
-    font-family: 'Montserrat', 'IBM Plex Sans', sans-serif;
+    /* Original AeroNode wordmark: Inter, regular AERO + bold NODE, one colour */
+    font-family: 'Inter', sans-serif;
     font-weight: 400;
-    letter-spacing: 0.06em;
-    line-height: 1;
+    line-height: 1.25;
     white-space: nowrap;
 }
-.wordmark b { font-weight: 700; color: var(--accent); }
+.wordmark b { font-weight: 700; color: inherit; }
+.wordmark-nav { color: #4f46e5; }
+.dark .wordmark-nav { color: #a5b4fc; }
+.wordmark-light { color: #93c5fd; }
 
 /* Small uppercase label used above headings, in tables and for dates */
 .eyebrow {
@@ -180,7 +183,6 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 .site-footer { background: #0f1b30; color: #a3adbd; border-top: 1px solid var(--hairline); }
 .site-footer a { transition: color 0.15s ease; }
 .site-footer a:hover { color: #fff; }
-.site-footer .wordmark b { color: #7cc0ea; }
 .site-footer .footer-heading {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 0.72rem;

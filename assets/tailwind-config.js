@@ -23,7 +23,6 @@
                 fontFamily: {
                     sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                     mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-                    brand: ['Montserrat', '"IBM Plex Sans"', 'sans-serif'],
                 },
                 colors: {
                     primary: blue[600],
