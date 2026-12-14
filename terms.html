@@ -17,39 +17,12 @@
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'primary': '#4f46e5',
-                        'primary-dark': '#a5b4fc'
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        
-        .text-gradient {
-            background: linear-gradient(135deg, #4f46e5, #818cf8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
-        ::-webkit-scrollbar-track { background: #f7f9fc; }
-        .dark ::-webkit-scrollbar-thumb { background: #4b5563; }
-        .dark ::-webkit-scrollbar-track { background: #111827; }
 
         .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.2s ease-out; }
         .dropdown-menu.visible { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -58,22 +31,29 @@
         #mobile-menu.open { transform: translateX(0); pointer-events: auto; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 w-full transition-colors duration-300">
+<body class="min-h-screen flex flex-col w-full bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
 
-    <main class="w-full max-w-4xl px-4 py-12 md:py-16 flex-grow">
-        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700">
+    <header class="w-full border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="wordmark text-[1.3rem] text-gray-900 dark:text-white">AERO<b>NODE</b></a>
+            <a href="index.html" class="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">&larr; Back to site</a>
+        </div>
+    </header>
+
+    <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-20 flex-grow">
+        <div>
             
             <header class="border-b border-gray-200 dark:border-gray-700 pb-8 mb-8">
                 
-                <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-2">
+                <h1 class="text-4xl md:text-5xl font-semibold text-gray-900 dark:text-white tracking-tight mb-3">
                     Terms
                 </h1>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="eyebrow">
                     Last updated: August 20th, 2026 &bull; AeroNode SUAS
                 </p>
             </header>
 
-            <div class="space-y-8 text-gray-600 dark:text-gray-300 leading-relaxed text-base">
+            <div class="space-y-8 prose-body">
                 Don't do stupid stuff with/using this website or anything else associated with AeroNode and we won't have problems. <br>
                 While you're at it, just don't do stupid stuff in general.
                 <br>
@@ -81,12 +61,19 @@
                 We reserve the right to block you from using certain services on our webpage or associated applications for any reason.
             </div>
 
-            <div class="mt-12 pt-6 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center flex-wrap gap-4">
+            <div class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-800 flex justify-between items-center flex-wrap gap-4">
                 <span class="text-xs text-gray-400">AeroNode | Last Updated 08/20/2026</span>
             </div>
 
         </div>
     </main>
+
+    <footer class="site-footer w-full mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+            <a href="index.html" class="wordmark text-base text-white">AERO<b>NODE</b></a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 items-center"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><span>Last updated 08/20/2026</span></div>
+        </div>
+    </footer>
 
     <script>
         const THEME_KEY = 'app-theme-mode';

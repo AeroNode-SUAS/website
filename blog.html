@@ -17,23 +17,12 @@
   gtag('config', 'G-1LJM9Y2HZS');
 </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { 
-                        'primary': '#4f46e5', 
-                        'primary-dark': '#a5b4fc' 
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
         
         /* Consistent Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
@@ -60,84 +49,79 @@
         .gallery-slide.active { display: flex; align-items: center; justify-content: center; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+<body class="min-h-screen flex flex-col w-full bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
 
     <!-- 🔴 NAVIGATION BAR 🔴 -->
-    <nav id="main-nav" class="w-full bg-white backdrop-blur-md shadow-lg sticky top-0 z-50 dark:bg-gray-800/30 dark:shadow-xl transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav id="main-nav" class="w-full sticky top-0 z-50 bg-white bg-opacity-100 dark:bg-gray-950 dark:bg-opacity-100 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0">
-                    <a href="index.html" class="text-xl text-primary dark:text-primary-dark">AERO<b>NODE</b></a>
-                </div>
-                
-                <div id="desktop-nav" class="hidden md:flex items-center space-x-3 md:space-x-4 text-sm md:text-base">
-                    <a href="index.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">Home</a>
-                    <a href="about.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">About</a>
-                    <a href="blog.html" class="text-gray-900 dark:text-gray-100 font-bold p-2 rounded-md bg-indigo-100 dark:bg-indigo-800 hover:bg-indigo-200 dark:hover:bg-indigo-700 transition">Blog</a>
-                    <a href="contact.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">Contact</a>
-                    <div id="more-dropdown" class="relative group">
-                        <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150 flex items-center" aria-expanded="false" aria-controls="more-menu-items">
+                <a href="index.html" class="wordmark text-[1.3rem] text-gray-900 dark:text-white" aria-label="AeroNode home">AERO<b>NODE</b></a>
+
+                <div id="desktop-nav" class="hidden md:flex items-center text-[0.9375rem]">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="blog.html" class="nav-link" aria-current="page">Blog</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div id="more-dropdown" class="relative">
+                        <button type="button" class="nav-link gap-1" aria-expanded="false" aria-controls="more-menu-items">
                             More
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div id="more-menu-items" class="dropdown-menu absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white dark:bg-gray-700 ring-1 ring-black ring-opacity-5 dark:ring-gray-600 z-30">
-                            <div class="py-1">
-                                <a href="gallery.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Gallery</a>
-                                <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Page Settings</a>
-                            </div>
-                            <div class="py-1">
-                                <a href="specs.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Aircraft Info</a>
+                        <div id="more-menu-items" class="dropdown-menu absolute right-0 top-full w-48 py-1 rounded-md bg-white dark:bg-gray-900 shadow-2xl z-30">
+                            <div role="menu" aria-orientation="vertical">
+                                <a href="specs.html" class="dropdown-link" role="menuitem">Aircraft Info</a>
+                                <a href="gallery.html" class="dropdown-link" role="menuitem">Gallery</a>
+                                <a href="settings.html" class="dropdown-link" role="menuitem">Page Settings</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div id="mobile-toggle" class="md:hidden">
-                    <button id="mobile-menu-button" type="button" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-md transition" aria-controls="mobile-menu" aria-expanded="false">
+                    <button id="mobile-menu-button" type="button" class="-mr-2 p-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white" aria-controls="mobile-menu" aria-expanded="false">
                         <span class="sr-only">Open main menu</span>
-                        <svg id="hamburger-icon" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-                        <svg id="close-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        <svg id="hamburger-icon" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /></svg>
+                        <svg id="close-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- MOBILE MENU PANEL -->
-    <div id="mobile-menu" class="fixed inset-0 top-16 w-full h-full md:hidden z-40 bg-white dark:bg-gray-900">
-        <div class="px-2 pt-2 pb-3 space-y-1 flex flex-col">
-            <a href="index.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
-            <a href="about.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
-            <a href="blog.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Blog</a>
-            <a href="contact.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Contact</a>
-            <div class="h-px w-full my-2 bg-gray-200 dark:bg-gray-700"></div>
-
-            <a href="gallery.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Gallery</a>
-            <a href="specs.html" class="text-lg block px-3 py-2 rounded-md text-primary dark:text-primary-dark bg-indigo-50 dark:bg-indigo-900 font-semibold">Aircraft Info</a>
-            <a href="settings.html" class="text-md block px-3 py-2 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Page Settings</a>
+    <div id="mobile-menu" class="fixed inset-0 top-16 w-full h-full md:hidden z-40 bg-white bg-opacity-100 dark:bg-gray-950 dark:bg-opacity-100">
+        <div class="py-4 flex flex-col">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="blog.html" class="mobile-link" aria-current="page">Blog</a>
+            <a href="contact.html" class="mobile-link">Contact</a>
+            <div class="h-px mx-5 my-3 bg-gray-200 dark:bg-gray-800"></div>
+            <a href="specs.html" class="mobile-link minor">Aircraft Info</a>
+            <a href="gallery.html" class="mobile-link minor">Gallery</a>
+            <a href="settings.html" class="mobile-link minor">Page Settings</a>
         </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <header class="py-16 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-gray-900 dark:text-gray-100">Team Updates</h1>
-            <p class="text-lg text-gray-600 dark:text-gray-400">Documentation of our progress, challenges, and milestones in the SUAS competition.</p>
+    <header class="page-head bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 md:pt-20 pb-12">
+            <p class="eyebrow mb-4">Blog</p>
+            <h1>Team updates</h1>
+            <p class="lede mt-5">Documentation of our progress, challenges, and milestones in the SUAS competition.</p>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-8 mb-20">
-        <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 mb-12 flex-grow">
+        <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             <div class="col-span-full flex justify-center py-20">
-                <div class="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+                <div class="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></div>
             </div>
         </div>
     </main>
 
     <!-- Post Reading Modal -->
     <div id="post-modal" class="fixed inset-0 z-[60] hidden overflow-y-auto px-4 py-6 md:py-12">
-        <div class="fixed inset-0 bg-gray-900/95 backdrop-blur-md" onclick="closeModal()"></div>
-        <div class="relative max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700">
+        <div class="fixed inset-0 bg-gray-950/85" onclick="closeModal()"></div>
+        <div class="relative max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-lg shadow-2xl overflow-hidden mb-12">
             <!-- Close Button -->
             <button onclick="closeModal()" class="absolute top-4 right-4 p-2 bg-black/40 hover:bg-black/60 text-white rounded-full backdrop-blur-md transition z-30">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="2" stroke-linecap="round"/></svg>
@@ -162,16 +146,16 @@
             </div>
 
             <div class="p-8 md:p-12">
-                <div class="flex items-center space-x-2 text-sm text-primary dark:text-primary-dark font-medium mb-4">
+                <div class="eyebrow flex items-center space-x-2 mb-4">
                     <span id="modal-date"></span>
                     <span>•</span>
                     <span id="modal-author"></span>
                 </div>
-                <h2 id="modal-title" class="text-3xl md:text-4xl font-extrabold mb-8 leading-tight"></h2>
+                <h2 id="modal-title" class="text-3xl md:text-4xl font-semibold tracking-tight mb-8 leading-tight text-gray-900 dark:text-white"></h2>
                 <div id="modal-content" class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 leading-relaxed space-y-4"></div>
                 
                 <div class="mt-12 pt-8 border-t border-gray-100 dark:border-gray-700">
-                    <button onclick="closeModal()" class="text-sm font-bold text-gray-500 hover:text-primary transition uppercase tracking-widest flex items-center">
+                    <button onclick="closeModal()" class="text-sm font-medium text-gray-500 hover:text-primary dark:hover:text-primary-dark transition flex items-center">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         Close
                     </button>
@@ -181,50 +165,46 @@
     </div>
 
 <!-- Site Footer -->
-<footer class="relative w-full mt-auto overflow-hidden">
-
-    <!-- Blurred background image -->
-    <div class="absolute inset-0 -z-10">
-        <img src="Group_Microsoft (1).jpeg" alt="" class="w-full h-full object-cover scale-110 blur-sm" onerror="this.onerror=null; this.src='https://placehold.co/1600x800/1e1b4b/1e1b4b';">
-        <div class="absolute inset-0 bg-black/60"></div>
-    </div>
-
-     <div class="relative z-10 max-w-6xl mx-auto px-4 py-3 text-center">
-
-        <!-- Wordmark -->
-        <p class="text-xl text-blue-300 tracking-tight mb-2">
-            AERO<b>NODE</b>
-        </p>
-
-        <!-- Nav Links -->
-        <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 mb-3 text-xs text-gray-300">
-            <a href="index.html" class="hover:text-white transition">Home</a>
-            <a href="about.html" class="hover:text-white transition">About</a>
-            <a href="blog.html" class="hover:text-white transition">Blog</a>
-            <a href="specs.html" class="hover:text-white transition">Aircraft Info</a>
-            <a href="contact.html" class="hover:text-white transition">Contact</a>
-            <a href="terms.html" class="hover:text-white transition">Terms</a>
-            <a href="privacy.html" class="hover:text-white transition">Privacy</a>
-        </nav>
-
-        <!-- Sponsor Logos -->
-<div class="flex flex-wrap justify-center items-center gap-3 mb-3">
-    <a href="https://www.apple.com/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="appleLogo.png" alt="Apple" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.microsoft.com" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="microsoftLogo.png" alt="Microsoft" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.societyforscience.org/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="societyforscienceLogo.png" alt="Society for Science" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.stembridgecenter.org/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="stembridgefoundationLogo.png" alt="STEM Bridge" class="max-w-full max-h-full object-contain">
-    </a>
-</div>
-
-    </div>
-</footer>
+<footer class="site-footer w-full mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+            <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+                <div>
+                    <a href="index.html" class="wordmark text-xl text-white">AERO<b>NODE</b></a>
+                    <p class="mt-4 text-sm leading-relaxed max-w-xs">A student team designing and flying an autonomous aircraft for the SUAS competition. Based in Bellevue, Washington.</p>
+                </div>
+                <div>
+                    <p class="footer-heading">Team</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-heading">Aircraft</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="specs.html">Aircraft Info</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="settings.html">Page Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-heading">Supported by</p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://www.apple.com/" target="_blank" rel="noopener" class="sponsor-chip" title="Apple"><img src="appleLogo.png" alt="Apple"></a>
+                        <a href="https://www.microsoft.com" target="_blank" rel="noopener" class="sponsor-chip" title="Microsoft"><img src="microsoftLogo.png" alt="Microsoft"></a>
+                        <a href="https://www.societyforscience.org/" target="_blank" rel="noopener" class="sponsor-chip" title="Society for Science"><img src="societyforscienceLogo.png" alt="Society for Science"></a>
+                        <a href="https://www.stembridgecenter.org/" target="_blank" rel="noopener" class="sponsor-chip" title="STEM Bridge"><img src="stembridgefoundationLogo.png" alt="STEM Bridge"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+                <p>&copy; 2026 AeroNode SUAS</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+            </div>
+        </div>
+    </footer>
 
     <!-- Cookie Banner -->
     <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 p-6 bg-gray-800/40 backdrop-blur-md text-white shadow-2xl transition-all duration-500 z-50">
@@ -300,10 +280,10 @@
 
         // --- UI SETTINGS HANDLERS ---
         function applyNavStyle(style) {
-            const navBlurClasses = ['bg-white/30', 'backdrop-blur-md', 'dark:bg-gray-800/30'];
-            const navSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-800', 'dark:bg-opacity-100'];
-            const menuBlurClasses = ['bg-white/30', 'backdrop-blur-md', 'dark:bg-gray-900/40'];
-            const menuSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-900', 'dark:bg-opacity-100'];
+            const navBlurClasses = ['bg-white/80', 'backdrop-blur-md', 'dark:bg-gray-950/80'];
+            const navSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-950', 'dark:bg-opacity-100'];
+            const menuBlurClasses = ['bg-white/90', 'backdrop-blur-md', 'dark:bg-gray-950/90'];
+            const menuSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-950', 'dark:bg-opacity-100'];
             
             if (navElement) navElement.classList.remove(...navBlurClasses, ...navSolidClasses);
             if (mobileMenu) mobileMenu.classList.remove(...menuBlurClasses, ...menuSolidClasses);
@@ -543,14 +523,14 @@
                     const coverMedia = displayMedia.length > 0 ? displayMedia[0] : null;
 
                     const card = document.createElement('article');
-                    card.className = "post-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 flex flex-col";
+                    card.className = "post-card flex flex-col";
                     
                     // Determine cover thumbnail HTML
                     let coverHtml = '';
                     if (coverMedia) {
                         if (coverMedia.type === 'video') {
                             coverHtml = `
-                                <video src="${coverMedia.url}" class="w-full h-56 object-cover transition duration-500 group-hover:scale-105" muted playsinline preload="metadata"></video>
+                                <video src="${coverMedia.url}" class="w-full aspect-[16/10] object-cover transition duration-500 group-hover:scale-[1.03]" muted playsinline preload="metadata"></video>
                                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                                     <div class="bg-black/50 rounded-full p-3 shadow-lg">
                                         <svg class="w-8 h-8 text-white translate-x-[2px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -558,13 +538,13 @@
                                 </div>
                             `;
                         } else {
-                            coverHtml = `<img src="${coverMedia.url}" class="w-full h-56 object-cover transition duration-500 group-hover:scale-105">`;
+                            coverHtml = `<img src="${coverMedia.url}" class="w-full aspect-[16/10] object-cover transition duration-500 group-hover:scale-[1.03]">`;
                         }
                     }
 
                     card.innerHTML = `
                         ${coverMedia ? `
-                            <div class="relative group cursor-pointer overflow-hidden bg-gray-200 dark:bg-gray-700" onclick="openPost('${post.id}')">
+                            <div class="relative group cursor-pointer overflow-hidden rounded-md bg-gray-200 dark:bg-gray-800 mb-5" onclick="openPost('${post.id}')">
                                 ${coverHtml}
                                 ${displayMedia.length > 1 ? `
                                     <div class="absolute top-3 right-3 bg-black/60 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-sm z-10">
@@ -573,18 +553,16 @@
                                 ` : ''}
                             </div>
                         ` : ''}
-                        <div class="p-6 flex flex-col flex-1">
-                            <div class="flex items-center text-xs font-semibold text-primary dark:text-primary-dark mb-2 uppercase tracking-wider">
+                        <div class="flex flex-col flex-1">
+                            <div class="eyebrow flex items-center mb-2">
                                 <span>${post.date || 'Recent'}</span>
-                                <span class="mx-2 opacity-30">|</span>
-                                <span>${post.author || 'AeroNode'}</span>
+                                <span class="mx-2 opacity-40">/</span>
+                                <span class="!text-gray-500 dark:!text-gray-400">${post.author || 'AeroNode'}</span>
                             </div>
-                            <h3 class="text-xl font-bold mb-3 cursor-pointer hover:text-primary transition" onclick="openPost('${post.id}')">${post.title}</h3>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-3">${post.excerpt || post.content.substring(0, 150) + '...'}</p>
+                            <h3 class="text-xl font-semibold leading-snug mb-2 cursor-pointer text-gray-900 dark:text-white hover:text-primary dark:hover:text-primary-dark transition" onclick="openPost('${post.id}')">${post.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-[0.9375rem] leading-relaxed mb-5 line-clamp-3">${post.excerpt || post.content.substring(0, 150) + '...'}</p>
                             <div class="mt-auto">
-                                <button onclick="openPost('${post.id}')" class="text-primary dark:text-primary-dark font-bold text-sm flex items-center hover:translate-x-1 transition">
-                                    READ MORE <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2"/></svg>
-                                </button>
+                                <button onclick="openPost('${post.id}')" class="link-arrow text-sm">Read post</button>
                             </div>
                         </div>
                     `;

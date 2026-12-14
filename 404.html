@@ -1,4 +1,41 @@
-<link rel="icon" type="image/png" href="AeroNode-Icon.png">
-<h1>404 Page Not Found</h1>
-<hr>
-Check the web address. If you were redirected here from a link on the website, please contact us and report the bug. If this page used to exist but now doesn't, it might be temporary. Check back later!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | AeroNode</title>
+    <link rel="icon" type="image/png" href="/AeroNode-Icon.png">
+    <script>
+        const t = localStorage.getItem('app-theme-mode') || 'system';
+        if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/assets/site.css">
+    <style>
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f5f7fa; color: var(--text); }
+        .dark body { background: #0c1321; }
+        header { border-bottom: 1px solid var(--hairline); height: 4rem; display: flex; align-items: center; padding: 0 1.5rem; }
+        header a { font-size: 1.3rem; color: var(--text); text-decoration: none; }
+        main { flex: 1; display: flex; align-items: center; padding: 3rem 1.5rem; }
+        .wrap { max-width: 40rem; margin: 0 auto; width: 100%; }
+        h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 600; margin: 0.75rem 0 1rem; line-height: 1.05; }
+        p { color: var(--muted); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 2rem; }
+        .btn { text-decoration: none; }
+        .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    <header><a href="/" class="wordmark">AERO<b>NODE</b></a></header>
+    <main>
+        <div class="wrap">
+            <p class="eyebrow" style="margin:0">Error 404</p>
+            <h1>Page not found</h1>
+            <p>Check the web address. If you were redirected here from a link on the website, please contact us and report the bug. If this page used to exist but now doesn't, it might be temporary. Check back later!</p>
+            <div class="actions">
+                <a href="/" class="btn btn-primary">Back to home</a>
+                <a href="/contact.html" class="btn btn-ghost">Report a broken link</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

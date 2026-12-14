@@ -14,23 +14,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aircraft Info | AeroNode</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { 
-                        'primary': '#4f46e5', 
-                        'primary-dark': '#a5b4fc' 
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
 
         /* Consistent Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
@@ -49,7 +38,7 @@
 
         /* Subsystem card hover effect */
         .spec-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .spec-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .spec-card:hover { box-shadow: 0 0 0 1px var(--accent); }
 
         /* Exploded Parts Diagram */
         #exploded-diagram {
@@ -101,8 +90,8 @@
             height: 4.5rem;
             border-radius: 9999px;
             background: white;
-            border: 2px solid #4f46e5;
-            color: #4f46e5;
+            border: 2px solid #2457d6;
+            color: #2457d6;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -113,18 +102,18 @@
         }
         .dark .exploded-node-badge {
             background: #1f2937;
-            border-color: #a5b4fc;
-            color: #a5b4fc;
+            border-color: #7cc0ea;
+            color: #7cc0ea;
         }
         .exploded-node:hover .exploded-node-badge,
         .exploded-node.active .exploded-node-badge {
             transform: scale(1.15);
-            background: #4f46e5;
+            background: #2457d6;
             color: white;
         }
         .dark .exploded-node:hover .exploded-node-badge,
         .dark .exploded-node.active .exploded-node-badge {
-            background: #a5b4fc;
+            background: #7cc0ea;
             color: #1e1b4b;
         }
 
@@ -144,114 +133,108 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+<body class="min-h-screen flex flex-col w-full bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
 
     <!-- 🔴 NAVIGATION BAR 🔴 -->
-    <nav id="main-nav" class="w-full bg-white backdrop-blur-md shadow-lg sticky top-0 z-50 dark:bg-gray-800/30 dark:shadow-xl transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav id="main-nav" class="w-full sticky top-0 z-50 bg-white bg-opacity-100 dark:bg-gray-950 dark:bg-opacity-100 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0">
-                    <a href="index.html" class="text-xl text-primary dark:text-primary-dark">AERO<b>NODE</b></a>
-                </div>
-                
-                <div id="desktop-nav" class="hidden md:flex items-center space-x-3 md:space-x-4 text-sm md:text-base">
-                    <a href="index.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">Home</a>
-                    <a href="about.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">About</a>
-                    <a href="blog.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">Blog</a>
-                    <a href="contact.html" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150">Contact</a>
-                    <div id="more-dropdown" class="relative group">
-                        <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark font-medium p-2 rounded-md transition duration-150 flex items-center" aria-expanded="false" aria-controls="more-menu-items">
+                <a href="index.html" class="wordmark text-[1.3rem] text-gray-900 dark:text-white" aria-label="AeroNode home">AERO<b>NODE</b></a>
+
+                <div id="desktop-nav" class="hidden md:flex items-center text-[0.9375rem]">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="blog.html" class="nav-link">Blog</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div id="more-dropdown" class="relative">
+                        <button type="button" class="nav-link gap-1" aria-current="page" aria-expanded="false" aria-controls="more-menu-items">
                             More
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div id="more-menu-items" class="dropdown-menu absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white dark:bg-gray-700 ring-1 ring-black ring-opacity-5 dark:ring-gray-600 z-30">
-                            <div class="py-1">
-                                <a href="specs.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Aircraft Info</a>
-                                <a href="gallery.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Gallery</a>
-                                <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-150">Page Settings</a>
+                        <div id="more-menu-items" class="dropdown-menu absolute right-0 top-full w-48 py-1 rounded-md bg-white dark:bg-gray-900 shadow-2xl z-30">
+                            <div role="menu" aria-orientation="vertical">
+                                <a href="specs.html" class="dropdown-link" role="menuitem" aria-current="page">Aircraft Info</a>
+                                <a href="gallery.html" class="dropdown-link" role="menuitem">Gallery</a>
+                                <a href="settings.html" class="dropdown-link" role="menuitem">Page Settings</a>
                             </div>
                         </div>
                     </div>
                 </div>
+
                 <div id="mobile-toggle" class="md:hidden">
-                    <button id="mobile-menu-button" type="button" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-md transition" aria-controls="mobile-menu" aria-expanded="false">
+                    <button id="mobile-menu-button" type="button" class="-mr-2 p-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white" aria-controls="mobile-menu" aria-expanded="false">
                         <span class="sr-only">Open main menu</span>
-                        <svg id="hamburger-icon" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-                        <svg id="close-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        <svg id="hamburger-icon" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /></svg>
+                        <svg id="close-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- MOBILE MENU PANEL -->
-    <div id="mobile-menu" class="fixed inset-0 top-16 w-full h-full md:hidden z-40 bg-white dark:bg-gray-900">
-        <div class="px-2 pt-2 pb-3 space-y-1 flex flex-col">
-        <a href="index.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
-        <a href="about.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
-        <a href="blog.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Blog</a>
-        <a href="contact.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Contact</a>
-        <div class="h-px w-full my-2 bg-gray-200 dark:bg-gray-700"></div>
-
-        <a href="gallery.html" class="text-lg block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">Gallery</a>
-        <a href="specs.html" class="text-lg block px-3 py-2 rounded-md text-primary dark:text-primary-dark bg-indigo-50 dark:bg-indigo-900 font-semibold">Aircraft Info</a>
-        <a href="settings.html" class="text-md block px-3 py-2 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Page Settings</a>
+    <div id="mobile-menu" class="fixed inset-0 top-16 w-full h-full md:hidden z-40 bg-white bg-opacity-100 dark:bg-gray-950 dark:bg-opacity-100">
+        <div class="py-4 flex flex-col">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="blog.html" class="mobile-link">Blog</a>
+            <a href="contact.html" class="mobile-link">Contact</a>
+            <div class="h-px mx-5 my-3 bg-gray-200 dark:bg-gray-800"></div>
+            <a href="specs.html" class="mobile-link minor" aria-current="page">Aircraft Info</a>
+            <a href="gallery.html" class="mobile-link minor">Gallery</a>
+            <a href="settings.html" class="mobile-link minor">Page Settings</a>
         </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <header class="py-16 px-4 bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div class="max-w-5xl mx-auto text-center">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-gray-900 dark:text-gray-100">Aircraft Specifications</h1>
-            <p class="text-lg text-primary dark:text-primary-dark font-medium max-w-2xl mx-auto">
-                Discover the engineering behind our heavy-lift autonomous platform, designed for the rigors of the SUAS 2026 Storm Response mission.
-            </p>
+    <header class="page-head bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 md:pt-20 pb-12">
+            <p class="eyebrow mb-4">Aircraft</p>
+            <h1>Aircraft specifications</h1>
+            <p class="lede mt-5">The engineering behind our heavy-lift autonomous platform, built for the SUAS 2026 Storm Response mission.</p>
         </div>
     </header>
 
-    <main class="flex-grow w-full max-w-6xl mx-auto px-4 py-12 md:px-8 mb-10">
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 mb-10">
         
         <!-- Hero Aircraft Image / Overview -->
-        <div class="w-full bg-white dark:bg-gray-800 shadow-xl rounded-3xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700 flex flex-col md:flex-row">
+        <div class="w-full bg-white dark:bg-gray-900 shadow-lg rounded-lg overflow-hidden mb-20 flex flex-col md:flex-row">
             <!-- Image Placeholder (Can be replaced with an actual image of your drone) -->
             <!-- Hero Aircraft Image -->
-            <div class="w-full md:w-1/2 h-64 md:h-auto bg-gradient-to-br from-indigo-500 to-purple-800 flex items-center justify-center p-8 relative overflow-hidden">
+            <div class="w-full md:w-1/2 h-64 md:h-auto bg-navy blueprint flex items-center justify-center p-8 relative overflow-hidden">
                 <img src="files/drone_photo.png" alt="AeroNode drone" class="w-full h-full object-contain drop-shadow-2xl relative z-10">
             </div>
             
             <!-- Quick Specs Table -->
-            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-white dark:bg-gray-800">
-                <h2 class="text-2xl font-extrabold mb-6 border-b-2 border-primary pb-2 inline-block text-gray-900 dark:text-gray-100">Quick Stats</h2>
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <p class="eyebrow mb-5">Quick stats</p>
                 <div class="space-y-4">
-                    <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">Platform Type</span>
-                        <span class="font-bold text-gray-900 dark:text-gray-100">Custom Multirotor</span>
+                    <div class="flex justify-between items-center gap-6 border-b border-gray-200 dark:border-gray-800 pb-3">
+                        <span class="text-gray-600 dark:text-gray-400">Platform Type</span>
+                        <span class="font-mono text-[0.95rem] font-medium text-gray-900 dark:text-white text-right">Custom Multirotor</span>
                     </div>
-                    <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">Empty Weight</span>
-                        <span class="font-bold text-gray-900 dark:text-gray-100">~4 KG</span>
+                    <div class="flex justify-between items-center gap-6 border-b border-gray-200 dark:border-gray-800 pb-3">
+                        <span class="text-gray-600 dark:text-gray-400">Empty Weight</span>
+                        <span class="font-mono text-[0.95rem] font-medium text-gray-900 dark:text-white text-right">~4 KG</span>
                     </div>
-                    <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">Max Takeoff Weight (including drone weight)</span>
-                        <span class="font-bold text-gray-900 dark:text-gray-100">8 KG</span>
+                    <div class="flex justify-between items-center gap-6 border-b border-gray-200 dark:border-gray-800 pb-3">
+                        <span class="text-gray-600 dark:text-gray-400">Max Takeoff Weight (including drone weight)</span>
+                        <span class="font-mono text-[0.95rem] font-medium text-gray-900 dark:text-white text-right">8 KG</span>
                     </div>
-                    <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-3">
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">Est. Flight Time</span>
-                        <span class="font-bold text-gray-900 dark:text-gray-100">Up to 1 hr</span>
+                    <div class="flex justify-between items-center gap-6 border-b border-gray-200 dark:border-gray-800 pb-3">
+                        <span class="text-gray-600 dark:text-gray-400">Est. Flight Time</span>
+                        <span class="font-mono text-[0.95rem] font-medium text-gray-900 dark:text-white text-right">Up to 1 hr</span>
                     </div>
                     <div class="flex justify-between items-center">
-                        <span class="text-gray-500 dark:text-gray-400 font-medium">Flight Controller</span>
-                        <span class="font-bold text-gray-900 dark:text-gray-100">Pixhawk 6X</span>
+                        <span class="text-gray-600 dark:text-gray-400">Flight Controller</span>
+                        <span class="font-mono text-[0.95rem] font-medium text-gray-900 dark:text-white text-right">Pixhawk 6X</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Exploded Parts Diagram -->
-        <div class="w-full bg-white dark:bg-gray-800 shadow-xl rounded-3xl overflow-hidden mb-16 border border-gray-200 dark:border-gray-700 p-8 md:p-12">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
-                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-gray-100">Explore the Aircraft</h2>
-            </div>
+        <div class="w-full mb-20">
+            <div class="section-title !mb-3"><h2>Explore the aircraft</h2></div>
             <p class="text-gray-600 dark:text-gray-400 mb-10">Components animate outward from the aircraft. Hover or tap a marker to learn about that part.</p>
 
             <div class="grid md:grid-cols-3 gap-10 items-center">
@@ -260,7 +243,7 @@
 
                 <!-- Center drone -->
                 <div class="exploded-center">
-                    <div class="w-24 h-24 md:w-56 md:h-56 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-800 shadow-2xl relative">
+                    <div class="w-24 h-24 md:w-56 md:h-56 rounded-full bg-navy blueprint relative">
                         <img src="files/drone_photo.png" alt="AeroNode drone" 
                             class="absolute left-1/2 top-1/2 object-contain drop-shadow-2xl z-10"
                             style="width: 220px; height: 220px; transform: translate(-50%, -50%);">
@@ -301,8 +284,8 @@
                     </div>
                 </div>
 
-                <div id="part-info-panel" class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
-                    <span class="inline-block text-xs font-bold text-primary dark:text-primary-dark uppercase tracking-wide mb-2">Component</span>
+                <div id="part-info-panel" class="bg-white dark:bg-gray-900 rounded-lg p-6 shadow-lg">
+                    <span class="eyebrow inline-block mb-2">Component</span>
                     <h3 id="part-info-title" class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Select a part</h3>
                     <p id="part-info-desc" class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                         Hover or tap any marker on the diagram to learn more about that component.
@@ -312,154 +295,130 @@
         </div>
 
         <!-- Technical Subsystems Grid -->
-        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-gray-100 mb-8 pl-4 border-l-4 border-primary dark:border-primary-dark">
-            Subsystems Breakdown
-        </h2>
+        <div class="section-title"><h2>Subsystems breakdown</h2></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             
             <!-- Airframe -->
-            <div class="spec-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-6 opacity-5 dark:opacity-10 pointer-events-none">
-                    <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                </div>
-                <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center text-primary dark:text-primary-dark mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Airframe & Structure</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <div class="spec-card bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
+                <p class="eyebrow mb-4">01</p>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Airframe & Structure</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-[0.9375rem] leading-relaxed">
                     Our airframe is almost entirely made of carbon fiber, and weighs 7kg. The design is optimized for efficiency, structural integrity, and modularity.
                 </p>
             </div>
 
             <!-- Avionics -->
-            <div class="spec-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-6 opacity-5 dark:opacity-10 pointer-events-none">
-                    <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
-                </div>
-                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Avionics & Flight Control</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <div class="spec-card bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
+                <p class="eyebrow mb-4">02</p>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Avionics & Flight Control</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-[0.9375rem] leading-relaxed">
                     The brain of the aircraft is a <strong>Pixhawk 6X</strong> flight controller running robust open-source flight stack firmware (ArduPilot). It handles real-time stabilization, GPS waypoint navigation, and telemetry communication with our ground control station to ensure autonomous reliability.
                 </p>
             </div>
 
             <!-- Autonomy -->
-            <div class="spec-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-6 opacity-5 dark:opacity-10 pointer-events-none">
-                    <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                </div>
-                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 rounded-xl flex items-center justify-center text-green-600 dark:text-green-400 mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Autonomy & Vision Processing</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <div class="spec-card bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
+                <p class="eyebrow mb-4">03</p>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Autonomy & Vision Processing</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-[0.9375rem] leading-relaxed">
                     A NVIDIA Jetson Orin Nano acts as the companion computer, handling computationally intensive tasks. It interfaces directly with a high-resolution downward-facing camera array, running custom computer vision models to identify, classify, and localize ground targets autonomously in real-time.
                 </p>
             </div>
 
             <!-- Payload & Power -->
-            <div class="spec-card bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-6 opacity-5 dark:opacity-10 pointer-events-none">
-                    <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/50 rounded-xl flex items-center justify-center text-orange-600 dark:text-orange-400 mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Power & Delivery Mechanism</h3>
-                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <div class="spec-card bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
+                <p class="eyebrow mb-4">04</p>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Power & Delivery Mechanism</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-[0.9375rem] leading-relaxed">
                     Powered by high-capacity LiPo batteries and standalone Electronic Speed Controllers (ESCs) for fail-safe motor operation. The delivery system features a custom-engineered servo release mechanism designed to hold and deploy the payload with pinpoint accuracy over the drop zone.
                 </p>
             </div>
         </div>
 
         <!-- Parts List Section -->
-        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-gray-100 mb-8 pl-4 border-l-4 border-primary dark:border-primary-dark">
-            Parts List
-        </h2>
+        <div class="section-title"><h2>Parts list</h2></div>
         
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-gray-50 dark:bg-gray-900/50 text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
-                            <th class="py-4 px-6 font-semibold text-sm">Component</th>
-                            <th class="py-4 px-6 font-semibold text-sm">Part / Model Specification</th>
-                            <th class="py-4 px-6 font-semibold text-sm text-center">Qty</th>
+                        <tr class="eyebrow !text-gray-500 dark:!text-gray-400 border-b border-gray-200 dark:border-gray-800">
+                            <th class="py-4 px-6 font-medium">Component</th>
+                            <th class="py-4 px-6 font-medium">Part / Model Specification</th>
+                            <th class="py-4 px-6 font-medium text-center">Qty</th>
                         </tr>
                     </thead>
-                    <tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700">
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                    <tbody class="text-sm divide-y divide-gray-200 dark:divide-gray-800">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Flight Controller</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Pixhawk 6X (V2A Baseboard)</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Flight Controller Power Supply</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Holybro PM08-CAN</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Companion Computer</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">NVIDIA Jetson Orin Nano Super</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Computer Power Supply</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">GoBilda XT30 BEC + XT30 to DC5521 Adapter</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Primary Motors</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">HobbyWing X6 SE 280KV</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">4</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">4</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Propellers</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">22*7.0 Polymer Propeller</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">4</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">4</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Electronic Speed Controllers (ESCs)</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Hobbywing Integrated DroneCAN + PWM ESC</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">4</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">4</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Main Battery / Primary Power Supply</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Tattu G-tech 6S 16000mAh 25C LiPo Battery | Alternate Configuration: Zee 4000mAh LiPo Battery</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">2 | Alt: 3</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">2 | Alt: 3</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Airframe Chassis Material</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Carbon Fiber</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">GPS / RTK Module</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Holybro M9N GPS | Alternate Configuration: Holybro M10 GPS</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Telemetry Radio</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Holybro 1W Telemetry Radio (915 MHz)</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Vision/Mapping Camera</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Stereo Vision Camera Module</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Mapping/VTX Camera</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">DJI O4 Air Unit Pro</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">1</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">1</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition duration-150">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/60 transition duration-150">
                             <td class="py-4 px-6 text-gray-900 dark:text-gray-100 font-medium">Payload Delivery Actuator</td>
                             <td class="py-4 px-6 text-gray-600 dark:text-gray-400">Gobilda Servo Motor</td>
-                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-medium">2</td>
+                            <td class="py-4 px-6 text-gray-600 dark:text-gray-400 text-center font-mono">2</td>
                         </tr>
                     </tbody>
                 </table>
@@ -469,54 +428,48 @@
     </main>
 
 <!-- Site Footer -->
-<footer class="relative w-full mt-auto overflow-hidden">
-
-    <!-- Blurred background image -->
-    <div class="absolute inset-0 -z-10">
-        <img src="Group_Microsoft (1).jpeg" alt="" class="w-full h-full object-cover scale-110 blur-sm" onerror="this.onerror=null; this.src='https://placehold.co/1600x800/1e1b4b/1e1b4b';">
-        <div class="absolute inset-0 bg-black/60"></div>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 py-3 text-center">
-
-        <!-- Wordmark -->
-        <p class="text-xl text-blue-300 tracking-tight mb-2">
-            AERO<b>NODE</b>
-        </p>
-
-        <!-- Nav Links -->
-        <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 mb-3 text-xs text-gray-300">
-            <a href="index.html" class="hover:text-white transition">Home</a>
-            <a href="about.html" class="hover:text-white transition">About</a>
-            <a href="blog.html" class="hover:text-white transition">Blog</a>
-            <a href="specs.html" class="hover:text-white transition">Aircraft Info</a>
-            <a href="contact.html" class="hover:text-white transition">Contact</a>
-            <a href="terms.html" class="hover:text-white transition">Terms</a>
-            <a href="privacy.html" class="hover:text-white transition">Privacy</a>
-        </nav>
-
-        <!-- Sponsor Logos -->
-<div class="flex flex-wrap justify-center items-center gap-3 mb-3">
-    <a href="https://www.apple.com/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="appleLogo.png" alt="Apple" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.microsoft.com" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="microsoftLogo.png" alt="Microsoft" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.societyforscience.org/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="societyforscienceLogo.png" alt="Society for Science" class="max-w-full max-h-full object-contain">
-    </a>
-    <a href="https://www.stembridgecenter.org/" target="_blank" class="bg-white rounded-lg p-2 w-10 h-10 flex items-center justify-center hover:scale-105 transition">
-        <img src="stembridgefoundationLogo.png" alt="STEM Bridge" class="max-w-full max-h-full object-contain">
-    </a>
-</div>
-
-    </div>
-</footer>
-    <!-- Footer -->
-    <footer class="w-full bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400 text-center text-sm py-8 border-t dark:border-gray-700 mt-auto">
-        <p>Last Updated: 07/19/2026</p>
+<footer class="site-footer w-full mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+            <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+                <div>
+                    <a href="index.html" class="wordmark text-xl text-white">AERO<b>NODE</b></a>
+                    <p class="mt-4 text-sm leading-relaxed max-w-xs">A student team designing and flying an autonomous aircraft for the SUAS competition. Based in Bellevue, Washington.</p>
+                </div>
+                <div>
+                    <p class="footer-heading">Team</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-heading">Aircraft</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="specs.html">Aircraft Info</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="settings.html">Page Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-heading">Supported by</p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://www.apple.com/" target="_blank" rel="noopener" class="sponsor-chip" title="Apple"><img src="appleLogo.png" alt="Apple"></a>
+                        <a href="https://www.microsoft.com" target="_blank" rel="noopener" class="sponsor-chip" title="Microsoft"><img src="microsoftLogo.png" alt="Microsoft"></a>
+                        <a href="https://www.societyforscience.org/" target="_blank" rel="noopener" class="sponsor-chip" title="Society for Science"><img src="societyforscienceLogo.png" alt="Society for Science"></a>
+                        <a href="https://www.stembridgecenter.org/" target="_blank" rel="noopener" class="sponsor-chip" title="STEM Bridge"><img src="stembridgefoundationLogo.png" alt="STEM Bridge"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+                <p>&copy; 2026 AeroNode SUAS</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><span>Last updated 07/19/2026</span></div>
+            </div>
+        </div>
     </footer>
+    <!-- Footer -->
+    
 
     <!-- Cookie Banner -->
     <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 p-6 bg-gray-800/40 backdrop-blur-md text-white shadow-2xl transition-all duration-500 z-50">
@@ -574,10 +527,10 @@
 
         // --- UI SETTINGS HANDLERS ---
         function applyNavStyle(style) {
-            const navBlurClasses = ['bg-white/30', 'backdrop-blur-md', 'dark:bg-gray-800/30'];
-            const navSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-800', 'dark:bg-opacity-100'];
-            const menuBlurClasses = ['bg-white/30', 'backdrop-blur-md', 'dark:bg-gray-900/40'];
-            const menuSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-900', 'dark:bg-opacity-100'];
+            const navBlurClasses = ['bg-white/80', 'backdrop-blur-md', 'dark:bg-gray-950/80'];
+            const navSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-950', 'dark:bg-opacity-100'];
+            const menuBlurClasses = ['bg-white/90', 'backdrop-blur-md', 'dark:bg-gray-950/90'];
+            const menuSolidClasses = ['bg-white', 'bg-opacity-100', 'backdrop-blur-none', 'dark:bg-gray-950', 'dark:bg-opacity-100'];
             
             if (navElement) navElement.classList.remove(...navBlurClasses, ...navSolidClasses);
             if (mobileMenu) mobileMenu.classList.remove(...menuBlurClasses, ...menuSolidClasses);
